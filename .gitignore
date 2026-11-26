@@ -1,0 +1,8 @@
+.venv/
+.env
+chroma_db/
+logs/
+md5.text
+__pycache__/
+*.pyc
+.pytest_cache/

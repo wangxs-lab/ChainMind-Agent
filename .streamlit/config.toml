@@ -1,0 +1,6 @@
+[server]
+# 避免系统环境里的 transformers 被文件监视器误扫。
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false

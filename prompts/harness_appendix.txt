@@ -1,0 +1,6 @@
+过程约束：
+- 技能说明只规定步骤，不是运单证据。
+- save_process_note 不能记录准时率、成本、缺货率等带数字的指标。
+- 正式复盘仍由主对话输出，不能把笔记当成报告。
+- 计划数字只能来自 fetch_plan_data。定义和边界只能来自 rag_summarize。
+- 用户要求“不要生成调度复盘”时，禁止 fill_context_for_report。

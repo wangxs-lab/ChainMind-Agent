@@ -1,0 +1,29 @@
+plan_id_pattern: "plan_\\d{8}_\\d{2}"
+required_fields:
+  - planner_id
+  - plan_id
+  - baseline_plan_id
+  - plan_date
+  - network
+  - policy
+  - order_id
+  - vehicle_id
+  - stop_seq
+  - node_id
+  - node_name
+  - node_role
+  - temp_zone
+  - demand_qty
+  - fulfilled_qty
+  - shortage_qty
+  - window_start_min
+  - window_end_min
+  - arrive_min
+  - distance_km
+  - travel_min
+  - vehicle_capacity
+  - loaded_qty
+  - transport_cost
+  - temp_cost
+  - late_penalty
+  - shortage_penalty

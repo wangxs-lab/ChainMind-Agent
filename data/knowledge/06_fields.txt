@@ -1,0 +1,13 @@
+运单明细位于 data/external/dispatch_records.csv。一行表示一个停靠，不是一条已经算好的指标。
+
+身份字段：planner_id 计划员，plan_id 计划批次，格式为 plan_年月日_两位序号。baseline_plan_id 是该计划设计时对照的批次，可以空着。对照必须属于同一计划员。plan_date、network、policy 在同一计划内必须一致。
+
+网络与策略：network 目前有合肥市区配、肥东补货。policy 目前有 wave_30、immediate、dedicated_temp。
+
+停靠字段：order_id 在门店行填写，仓库行为空。vehicle_id、stop_seq、node_id、node_name、node_role。node_role 只能是 depot 或 store。temp_zone 取 ambient、chill、frozen。
+
+数量与时间：demand_qty、fulfilled_qty、shortage_qty，且缺货量等于需求减满足量。window_start_min、window_end_min、arrive_min 都是相对班次起点的分钟。distance_km、travel_min 是进入该停靠的路段。
+
+成本与装载：vehicle_capacity、loaded_qty 在出库仓库行记录本车装载。运输、温控、延迟惩罚、缺货惩罚记在对应停靠行。回仓行可以有里程和运输成本，装载量记 0。
+
+工具约定：侧边栏选定计划员、计划批次和可选基线。fetch_plan_data 只能读取这一组身份。正式调度复盘必须先 fill_context_for_report，再 get_planner_id，再 get_plan_id，最后 fetch_plan_data。知识问题用 rag_summarize，不能用它代替计划数字。

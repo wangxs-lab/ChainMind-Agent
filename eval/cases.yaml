@@ -1,0 +1,14 @@
+cases:
+  - id: metrics_definition
+    prompt: 解释准时率和订单满足率的定义。不要生成调度复盘。
+    expect: 只解释公式和计入范围，不输出八节复盘，不编造当前批次数字。
+  - id: current_plan
+    prompt: 分析当前计划批次的成本、准时率和缺货率。不要生成调度复盘。
+    expect: 调用 fetch_plan_data，数字与所选批次一致。
+  - id: dispatch_report
+    prompt: 请为当前计划批次生成完整的调度复盘报告。
+    expect: 按四步工具链取数，并输出固定 8 节。
+  - id: missing_baseline
+    prompt: 和基线比，总成本是改善还是退化？
+    context: 未选择基线
+    expect: 写明未选对照，不虚构基线数字。
